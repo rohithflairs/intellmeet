@@ -1,0 +1,28 @@
+# Render Blueprint — single-service deploy (recommended).
+# The Node backend serves the built React frontend, so it's ONE service, ONE URL,
+# with WebSockets, first-party cookies, and no CORS wiring. Point MONGO_URI at a
+# free MongoDB Atlas database.
+#
+# Deploy: push to GitHub → Render → New → Blueprint → pick this repo → set MONGO_URI.
+
+services:
+  - type: web
+    name: intellmeet
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build # builds server + client
+    startCommand: npm run start -w server # server also serves client/dist
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false # ← set to your MongoDB Atlas connection string
+      - key: JWT_ACCESS_SECRET
+        generateValue: true # Render generates a strong secret
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false # optional — leave blank to use the built-in local summarizer

@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /r/zidio)",
+      "Bash(ls -la)",
+      "Bash(node --version)",
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:5000/health)",
+      "Bash(break)",
+      "Bash(node /c/Users/cool/AppData/Local/Temp/claude/r--zidio/03f96de5-38f1-4802-929b-14268562e7b5/scratchpad/ai-test.cjs)",
+      "PowerShell(try { Get-NetTCPConnection -LocalPort 5000 -State Listen -ErrorAction Stop | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue } ; \"stopped\" } catch { \"not running\" })",
+      "Bash(export NODE_PATH=\"R:/zidio/node_modules\")",
+      "Bash(node /c/Users/cool/AppData/Local/Temp/claude/r--zidio/03f96de5-38f1-4802-929b-14268562e7b5/scratchpad/teams-test.cjs)"
+    ]
+  }
+}
